@@ -955,11 +955,14 @@ html[data-veil="cover"] .page-veil {
    «translate» (no transform) tampoco su elevación. */
 [data-reveal="wait"] {
   opacity: 0;
+  pointer-events: none;
 }
 
 [data-reveal="in"] {
   /* backwards: al acabar, el bloque recupera su hover y su propia opacidad. */
-  animation: reveal-rise 1.05s var(--e-aterna) backwards;
+  animation:
+    reveal-rise 1.05s var(--e-aterna) backwards,
+    reveal-hold 0.32s backwards;
   animation-delay: calc(var(--ri, 0) * 90ms);
 }
 
@@ -971,6 +974,14 @@ html[data-veil="cover"] .page-veil {
   to {
     opacity: 1;
     translate: none;
+  }
+}
+
+/* Mientras aún no se ve y va deprisa no recibe clics: caerían en el botón de al lado. */
+@keyframes reveal-hold {
+  from,
+  to {
+    pointer-events: none;
   }
 }
 
