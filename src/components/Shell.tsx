@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Geist, Geist_Mono } from "next/font/google";
+import { Fraunces, Geist } from "next/font/google";
 import type { ReactNode } from "react";
 import { Assistant } from "@/components/Assistant";
 import { BOOT_SCRIPT, Cursor, IntroStart, PageTransition, SkipLink, SmoothScroll, Spotlight, WhatsAppWidget } from "@/components/Chrome";
@@ -22,10 +22,8 @@ const fraunces = Fraunces({ subsets: ["latin"], style: ["normal"], axes: ["opsz"
 // precarga, el navegador la pide cuando hace falta y el resto de páginas no
 // la descarga (81 KB).
 const frauncesItalic = Fraunces({ subsets: ["latin"], style: ["italic"], axes: ["opsz"], variable: "--font-fraunces-italic", display: "swap", preload: false });
-// Texto en Geist: de la misma familia que la mono de las etiquetas, más
-// estrecha y fina que Archivo; contrasta mejor con Fraunces.
+// Texto en Geist: estrecha y fina, contrasta bien con Fraunces.
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 
 /** Lo común a los dos layouts raíz; cada página pone sus propios metadatos. */
 export const rootMetadata: Metadata = {
@@ -77,7 +75,7 @@ function organization(locale: Locale) {
 export function Shell({ locale, lost, children }: { locale: Locale; lost?: boolean; children: ReactNode }) {
   return (
     // data-motion y data-veil los pone BOOT_SCRIPT antes de hidratar: no es un desajuste.
-    <html lang={locale} className={`${fraunces.variable} ${frauncesItalic.variable} ${geist.variable} ${geistMono.variable}`} suppressHydrationWarning>
+    <html lang={locale} className={`${fraunces.variable} ${frauncesItalic.variable} ${geist.variable}`} suppressHydrationWarning>
       <body>
         {/* Antes que nada: movimiento y velo entre idiomas (ver Chrome.tsx). */}
         <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />

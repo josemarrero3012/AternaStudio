@@ -4,7 +4,11 @@
 // neerlandés, de «je».
 // Los saltos de línea (\n) en los titulares son cortes intencionados.
 
+import { day } from "./texts/day";
+
 const es = {
+  // «Un día con tu web» (portada y fichas): lib/texts/day.ts.
+  "day": day.es,
   "a11y": {
     "language": "Idioma",
     "nav": "Principal",
@@ -658,6 +662,7 @@ const es = {
 export type Dict = typeof es;
 
 const en: Dict = {
+  "day": day.en,
   "a11y": {
     "language": "Language",
     "nav": "Main",
@@ -1308,6 +1313,7 @@ const en: Dict = {
 };
 
 const nl: Dict = {
+  "day": day.nl,
   "a11y": {
     "language": "Taal",
     "nav": "Hoofdmenu",
@@ -1958,6 +1964,7 @@ const nl: Dict = {
 };
 
 const de: Dict = {
+  "day": day.de,
   "a11y": {
     "language": "Sprache",
     "nav": "Hauptnavigation",

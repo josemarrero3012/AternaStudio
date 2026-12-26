@@ -51,7 +51,7 @@ const norm = (s: string) =>
 
 const STOP = new Set(
   (
-    "a al algo como con cual cuales de del el ella en es esta este esto hay la las lo los me mi mis no o os para pero por que se si sin su sus te tu un una uno unos y ya yo vosotros nosotros quiero puedo puedes podeis teneis tiene tienen hace haceis " +
+    "a al algo como con cual cuales de del el ella en es esta este esto hay la las lo los me mi mis no o os para pero por que se si sin su sus te tu un una uno unos y ya yo vosotros nosotros pasa quiero puedo puedes podeis teneis tiene tienen hace haceis " +
     "a an and are be can do does for how i in is it me my of on or the to what which with you your we our us " +
     "de het een en of is zijn ik je jij jullie u we wij mijn jouw uw ons onze wat welke hoe met voor van in op aan te er dat die dit kan kunnen wil heb hebben doet doen " +
     "der die das den dem des ein eine einen einem und oder ist sind ich du sie wir ihr mein meine ihre unser was welche wie mit fur von in auf an zu es dass kann konnen mochte habe haben macht machen"

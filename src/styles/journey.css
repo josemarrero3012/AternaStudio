@@ -266,7 +266,7 @@ html[data-motion="on"] .journey__copy {
 .journey__tagline {
   top: calc(81% + 26 * var(--u));
   font-family: var(--font-display);
-  font-size: calc(29 * var(--u));
+  font-size: calc(33 * var(--u));
   font-style: italic;
   font-weight: 400;
   font-variation-settings: "opsz" 72;
@@ -297,10 +297,7 @@ html[data-motion="on"] .journey__copy {
   align-items: center;
   gap: calc(12 * var(--u));
   color: var(--text-low);
-  font-size: 9.5px;
-  letter-spacing: 0.36em;
-  text-indent: 0.36em;
-  opacity: 0.8;
+  font-size: 13px;
 }
 
 /* Una línea que cae despacio, invitando a bajar. */
@@ -328,36 +325,30 @@ html[data-motion="on"] .journey__copy {
   }
 }
 
-/* «Empezar un proyecto»: solo texto, sin borde ni fondo, pegado al borde
-   izquierdo de la pantalla (más que el resto de la entrada). */
-.journey__pill {
+/* Qué hacemos y qué se puede hacer ya: abajo a la izquierda, fuera del árbol. */
+.journey__offer {
   position: absolute;
-  left: calc(var(--margin) * 0.55);
-  bottom: calc(28 * var(--u));
-  display: inline-flex;
-  align-items: center;
-  gap: calc(10 * var(--u));
-  min-height: 44px;
-  padding: 0;
-  font-family: var(--font-ui);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--text-hi);
+  left: var(--journey-x);
+  bottom: calc(36 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  max-width: min(330px, 26vw);
   pointer-events: auto;
-  transition: color var(--d-micro) var(--e-out);
 }
 
-@media (hover: hover) {
-  .journey__pill:hover {
-    color: var(--lavender);
-  }
+.journey__support {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text-support);
+}
 
-  .journey__pill:hover .arrow {
-    transform: var(--arrow-nudge);
-  }
+.journey__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 24px;
 }
 
 /* Con movimiento, la entrada empieza oculta (data-motion lo pone el script
@@ -396,7 +387,7 @@ html[data-motion="on"] .journey__hero:not(.is-intro) .journey__hero-rest > * {
 }
 
 .journey__hero.is-intro .journey__scroll,
-.journey__hero.is-intro .journey__pill {
+.journey__hero.is-intro .journey__offer {
   --from-y: calc(10 * var(--u));
   --from-blur: 0px;
   animation: journey-reveal 0.9s var(--e-out) 2.1s both;
@@ -530,11 +521,8 @@ html[data-journey="over"] .header::after {
 @media (min-width: 1024px) {
   html[data-journey="over"] .header__nav a {
     font-family: var(--font-ui);
-    font-size: 10.5px;
-    font-weight: 500;
+    font-size: 14px;
     line-height: 1;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
   }
 
   html[data-journey="over"] .header__nav a {
@@ -558,7 +546,7 @@ html[data-journey="over"] .header::after {
   }
 
   /* «Empezar un proyecto» sale de la fila: en la portada va abajo a la
-     izquierda (.journey__pill). */
+     izquierda (.journey__offer). */
   html[data-journey="over"] .header__cta {
     max-width: 0;
     min-width: 0;
@@ -641,10 +629,22 @@ html[data-journey="over"] .header::after {
     font-size: calc(25 * var(--u));
   }
 
-  .journey__pill {
-    left: 50%;
-    bottom: calc(92 * var(--u));
-    translate: -50% 0;
+  /* En móvil, bajo el lema: el botón al alcance del pulgar. */
+  .journey__offer {
+    left: var(--margin);
+    right: var(--margin);
+    bottom: calc(74 * var(--u));
+    align-items: center;
+    max-width: none;
+    text-align: center;
+  }
+
+  .journey__support {
+    display: none;
+  }
+
+  .journey__actions {
+    justify-content: center;
   }
 
   .journey__scroll {

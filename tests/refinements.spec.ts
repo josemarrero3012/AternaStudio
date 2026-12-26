@@ -13,7 +13,9 @@ test("el logo vuelve al hero desde otra página y desde el recorrido", async ({ 
 
 test("presupuestos sin importes y recorrido legible", async ({ page }, info) => {
   await page.goto("/servicios/web");
-  await expect(page.locator(".plan__price")).toHaveText(Array(3).fill("Presupuesto a medida"));
+  await expect(page.locator(".plan")).toHaveCount(3);
+  // Vale para todos los planes: se dice una vez.
+  await expect(page.locator(".svc-plans__price")).toHaveText("Presupuesto a medida");
   await expect(page.locator("body")).not.toContainText("€");
   await page.locator(".plans").scrollIntoViewIfNeeded();
   await page.waitForTimeout(1200);

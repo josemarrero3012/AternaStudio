@@ -1,12 +1,10 @@
 "use client";
 
 // Entrada al hacer scroll para los bloques que no tienen la suya (las
-// tarjetas de servicios y planes, las filas de cada ficha, las preguntas,
-// el formulario, las columnas del pie…): antes aparecían de golpe, como
-// bloques pegados. Suben y se encienden escalonados al entrar en pantalla,
-// y el filamento de cada antetítulo se dibuja. Solo se preparan los que
-// están por debajo de la pantalla al llegar: lo que ya se ve no parpadea.
-// Con movimiento reducido no hace nada.
+// escenas del día, los servicios, los planes, las filas de cada ficha, las
+// columnas del pie…): suben y se encienden escalonados al entrar en pantalla.
+// Solo se preparan los que están por debajo de la pantalla al llegar: lo que
+// ya se ve no parpadea. Con movimiento reducido no hace nada.
 
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
@@ -14,23 +12,19 @@ import { prefersReducedMotion } from "@/lib/motion";
 
 /** Lo que entra así. Lo que ya anima por su cuenta (WordReveal, useReveal) no está. */
 const TARGETS = [
-  "main .eyebrow",
-  "main .services__all",
-  "main .svc-cards > *",
-  "main .svc-plans__head",
-  "main .plans > *",
-  "main .svc-summary",
+  "main .scene__copy",
+  "main .demo",
   "main .svc-row__label",
   "main .svc-row__body",
-  "main .svc-faq__item",
-  "main .other-svcs__head",
-  "main .estudio__grid > *",
+  "main .svc-plans__head",
+  "main .plans > *",
   "main .section-foot",
-  "main .final-cta__copy",
-  "main .contact-grid__copy > *",
-  "main .contact-frame",
+  "main .svc-card",
+  "main .final-cta__lead",
+  "main .final-cta__head .btn-primary",
+  "main .final-cta__mail",
+  "main .final-cta__next",
   "main .legal__body > h2",
-  "main .not-found__actions",
   ".footer__brand",
   ".footer__col",
 ].join(",");

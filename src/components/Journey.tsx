@@ -161,6 +161,8 @@ function HeroState({
   headline,
   scrollCue,
   cta,
+  support,
+  tryIt,
   intro,
 }: {
   nameRef: Ref<HTMLDivElement>;
@@ -168,6 +170,8 @@ function HeroState({
   headline: string;
   scrollCue: string;
   cta: string;
+  support: string;
+  tryIt: string;
   intro: boolean;
 }) {
   const letters = Array.from("Aterna");
@@ -190,11 +194,20 @@ function HeroState({
           <span className="journey__scroll-line" />
           {scrollCue}
         </p>
-        {/* Mientras se ve la portada, el botón va aquí y no en la cabecera. */}
-        <Link href="/contacto" className="journey__pill">
-          {cta}
-          <ArrowRight size={12} />
-        </Link>
+        {/* Qué hacemos y los dos caminos: escribir o probarlo ya. Mientras se
+            ve la portada, el botón va aquí y no en la cabecera. */}
+        <div className="journey__offer">
+          <p className="journey__support">{support}</p>
+          <div className="journey__actions">
+            <Link href="/contacto" className="btn-primary">
+              {cta}
+              <ArrowRight />
+            </Link>
+            <a href="#servicios" className="btn-ghost">
+              {tryIt}
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -517,6 +530,8 @@ export function Journey() {
             headline={t.hero.headline}
             scrollCue={j.scrollCue}
             cta={t.cta}
+            support={t.hero.support}
+            tryIt={t.day.tryIt}
             intro={intro}
           />
           <CopyState ref={midRef} kind="mid" id="journey-mid" headline={j.mid.headline} body={j.mid.body} />
