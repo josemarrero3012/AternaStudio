@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, Geist } from "next/font/google";
 import type { ReactNode } from "react";
 import { Assistant } from "@/components/Assistant";
-import { BOOT_SCRIPT, Cursor, IntroStart, PageTransition, SkipLink, SmoothScroll, WhatsAppWidget } from "@/components/Chrome";
+import { BOOT_SCRIPT, Cursor, IntroStart, PageTransition, SkipLink, SmoothScroll, Spotlight, WhatsAppWidget } from "@/components/Chrome";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
@@ -84,6 +84,7 @@ export function Shell({ locale, lost, children }: { locale: Locale; lost?: boole
           <SkipLink />
           <IntroStart />
           <Cursor />
+          <Spotlight />
           <LightDust />
           <ScrollReveal />
           <SmoothScroll>

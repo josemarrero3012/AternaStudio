@@ -958,7 +958,8 @@ html[data-veil="cover"] .page-veil {
 }
 
 [data-reveal="in"] {
-  animation: reveal-rise 1.05s var(--e-aterna) both;
+  /* backwards: al acabar, el bloque recupera su hover y su propia opacidad. */
+  animation: reveal-rise 1.05s var(--e-aterna) backwards;
   animation-delay: calc(var(--ri, 0) * 90ms);
 }
 

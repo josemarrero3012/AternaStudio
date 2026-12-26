@@ -7,22 +7,23 @@ import { Link, useI18n } from "@/lib/i18n";
 import { useReveal } from "@/lib/reveal";
 import { site } from "@/lib/site";
 import { CopyEmail } from "./CopyEmail";
+import { Sky } from "./day/Sky";
 import { STEP_GLYPHS } from "./glyphs";
 import { ArrowRight } from "./icons";
 import { useStepWire } from "./StepWire";
 import { Trace } from "./Trace";
 import { WordReveal } from "./WordReveal";
 
-/** Cierre de página: el contacto, con el sol del día siguiente asomando. */
+/** Cierre de página: el contacto, mientras amanece otra vez detrás del árbol. */
 export function FinalCTA() {
   const { t } = useI18n();
   return (
-    <section className="final-cta" data-sky="dawn" aria-labelledby="cta-title">
-      <span className="final-cta__sun" aria-hidden="true" />
+    <section className="final-cta" aria-labelledby="cta-title">
+      <Sky sun={0.77} tree={{ x: 0.79, base: 0.1, height: 0.64 }} fade={[0.7, 0.35]} />
       <div className="container final-cta__inner">
-        <WordReveal as="h2" id="cta-title" className="t-hero final-cta__title" text={t.finalCta.title} />
-        <div className="final-cta__contact">
-          <p className="t-lead">{t.finalCta.lead}</p>
+        <div className="final-cta__head" data-hour={5.2}>
+          <WordReveal as="h2" id="cta-title" className="t-hero final-cta__title" text={t.finalCta.title} />
+          <p className="t-lead final-cta__lead">{t.finalCta.lead}</p>
           <Link href="/contacto" className="btn-primary btn-primary--lg">
             {t.cta}
             <ArrowRight />
@@ -32,7 +33,9 @@ export function FinalCTA() {
             <CopyEmail email={site.email} />
           </div>
         </div>
-        <NextSteps className="final-cta__next" />
+        <div className="tile final-cta__next" data-hour={7.4}>
+          <NextSteps />
+        </div>
       </div>
     </section>
   );

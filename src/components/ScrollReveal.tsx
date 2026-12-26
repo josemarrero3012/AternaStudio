@@ -1,10 +1,10 @@
 "use client";
 
 // Entrada al hacer scroll para los bloques que no tienen la suya (las
-// escenas del día, los planes, las filas de cada ficha, las columnas del
-// pie…): suben y se encienden escalonados al entrar en pantalla. Solo se preparan los que
-// están por debajo de la pantalla al llegar: lo que ya se ve no parpadea.
-// Con movimiento reducido no hace nada.
+// escenas del día, los servicios, los planes, las filas de cada ficha, las
+// columnas del pie…): suben y se encienden escalonados al entrar en pantalla.
+// Solo se preparan los que están por debajo de la pantalla al llegar: lo que
+// ya se ve no parpadea. Con movimiento reducido no hace nada.
 
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
@@ -19,7 +19,11 @@ const TARGETS = [
   "main .svc-plans__head",
   "main .plans > *",
   "main .section-foot",
-  "main .final-cta__contact",
+  "main .svc-card",
+  "main .final-cta__lead",
+  "main .final-cta__head .btn-primary",
+  "main .final-cta__mail",
+  "main .final-cta__next",
   "main .legal__body > h2",
   ".footer__brand",
   ".footer__col",

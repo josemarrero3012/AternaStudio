@@ -10,9 +10,9 @@ const pick = (page: Page, name: string) => page.locator(".choice__option", { has
 test("el nombre escrito sale en las cuatro escenas y sigue en las fichas", async ({ page }) => {
   await page.goto("/");
   await ready(page);
-  await expect(page.locator(".sketch__brand")).toHaveText("Casa Lumbre");
+  await expect(page.locator(".browser .sketch__brand")).toHaveText("Casa Lumbre");
   await page.locator(".name-field input").fill("Peñas Altas");
-  await expect(page.locator(".sketch__brand")).toHaveText("Peñas Altas");
+  await expect(page.locator(".browser .sketch__brand")).toHaveText("Peñas Altas");
   await expect(page.locator(".browser__url")).toHaveText("penasaltas.com");
   await expect(page.locator(".search__row--you strong")).toHaveText("Peñas Altas");
   await expect(page.locator(".call__line").first()).toContainText("Peñas Altas, buenas noches");
@@ -27,8 +27,8 @@ test("el tipo de negocio y el estilo cambian el boceto, y el mensaje llega al fo
   await page.locator(".name-field input").fill("Clínica Sur");
   await pick(page, "Clínica");
   await pick(page, "Atrevido");
-  await expect(page.locator(".sketch")).toHaveAttribute("data-look", "bold");
-  await expect(page.locator(".sketch__cta")).toHaveText("Pedir cita");
+  await expect(page.locator(".browser .sketch")).toHaveAttribute("data-look", "bold");
+  await expect(page.locator(".browser .sketch__cta")).toHaveText("Pedir cita");
   await page.locator(".demo__foot .btn-primary").click();
   await expect(page).toHaveURL(/\/contacto\?mensaje=/);
   await expect(page.locator("#cf-message")).toHaveValue(/Nombre: Clínica Sur\nTipo de negocio: Clínica\nEstilo que me gusta: Atrevido/);
@@ -52,11 +52,15 @@ test("la llamada cambia según lo que pide quien llama", async ({ page }) => {
   await expect(page.locator(".call__note")).toContainText("Urgente");
 });
 
-test("la cabecera pasa a tinta sobre un cielo claro", async ({ page }) => {
-  await page.goto("/servicios/web");
-  await expect(page.locator(".header")).toHaveAttribute("data-tone", "light");
-  await page.goto("/servicios/mantenimiento");
-  await expect(page.locator(".header")).toHaveAttribute("data-tone", "dark");
+test("el reloj corre al bajar y cada escena se para en su hora", async ({ page, isMobile }) => {
+  test.skip(isMobile, "en móvil cada escena lleva su hora encima");
+  await page.goto("/");
+  await ready(page);
+  for (const [slug, hour] of [["seo", "12:00"], ["mantenimiento", "03:00"]]) {
+    await page.locator(`#hora-${slug}`).evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: "instant" }));
+    await expect(page.locator(".dial__clock")).toHaveText(hour);
+    await expect(page.locator(`.dial__stop[href="#hora-${slug}"]`)).toHaveAttribute("data-now", "true");
+  }
 });
 
 for (const path of ["/", "/servicios", "/de/servicios/web", "/de/servicios/seo", "/servicios/asistente-ia", "/estudio", "/contacto"]) {

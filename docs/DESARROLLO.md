@@ -72,9 +72,10 @@ local: `NEXT_PUBLIC_BASE_PATH=/AternaStudio npm run build`.
 | --- | --- |
 | Textos ES/EN/NL/DE (todos) | `src/lib/dict.ts` |
 | Textos de «Un día con tu web» (4 idiomas) | `src/lib/texts/day.ts` |
-| Un día con tu web: escenas, demos y horas | `src/components/day/` (`sky.ts`: qué hora y qué cielo tiene cada servicio) |
+| Un día con tu web: escenas, demos y horas | `src/components/day/` (`sky.ts`: qué hora tiene cada servicio) |
+| El cielo: colores de cada hora, sol, luna y shaders | `src/lib/sky/` |
 | El negocio del visitante (nombre, tipo, estilo) | `src/lib/guest.ts` (solo en su pestaña; no se envía) |
-| Cielos y demos; secciones y páginas | `src/styles/day.css`, `src/styles/pages.css` |
+| Escenas y demos; tarjetas, secciones y páginas | `src/styles/day.css`, `src/styles/pages.css` |
 | Precios | `src/lib/pricing.ts` |
 | Datos de contacto, URL | `src/lib/site.ts` |
 | Títulos y descripciones SEO (4 idiomas) | `src/lib/meta.ts` |
@@ -109,20 +110,34 @@ etiquetas `hreflang` de las cuatro versiones, y el sitemap las lista todas.
   (`public/en/.htaccess`…); sin prefijo, la española de la raíz. En la demo de
   GitHub Pages solo hay una 404, la española.
 
-## Cielos
+## El cielo y los materiales
 
-`data-sky="dawn | noon | dusk | night"` en un contenedor le pone el cielo de
-esa hora y cambia los tokens de superficie, texto, línea y botón
-(`src/styles/day.css`). Lo que va dentro se adapta solo: usa siempre
-`--on-surface-*`, `--hair*` y `--btn-*`, no colores fijos. La cabecera y el
-cursor pasan a tinta cuando tienen debajo un cielo claro (`LIGHT_SKY`).
+Toda la web vive en la paleta de la noche (`--night-*`) y el texto es siempre
+claro: no hay secciones claras. La hora se cuenta solo con la luz.
+
+- **Cielo** (`<Sky>`, `src/components/day/Sky.tsx`): un paisaje en WebGL, con
+  el árbol de la portada, que se queda quieto detrás de una sección. Va como
+  primer hijo de un contenedor con `position: relative` e `isolation: isolate`.
+  La hora sale de los `data-hour` que haya dentro (0 a 30; las 03:00 son las
+  27) o de `hour`. Los colores de cada hora están en `src/lib/sky/config.ts`;
+  se mezclan con el scroll, nunca saltan. `tree` y `sun` dicen dónde caen el
+  árbol y el astro, para que no pasen por detrás del texto. Fuera de pantalla
+  se para; sin WebGL queda un degradado; con movimiento reducido no se mueve.
+- **Pieza** (`.pane`, `day.css`): el vidrio oscuro de las cuatro demos.
+- **Tarjeta** (`.tile`, `pages.css`): su hermana pequeña, para todo lo demás
+  (servicios, planes, preguntas, formulario). Con `data-spot`, la luz del
+  cursor la recorre por dentro. `.tile__art` es el hueco del dibujo de luz.
+
+El reloj de la portada (`Day.tsx`) es fijo en ordenador y corre con el cielo;
+en móvil cada escena lleva su hora. La imagen del boceto (`SiteArt.tsx`) se
+pinta con los colores del estilo elegido (`[data-look]`, `day.css`).
 
 Lo que enseñan las demos son ejemplos, y se dice en cada una. No se ponen
 cifras ni resultados que parezcan de un cliente.
 
 ## Imágenes
 
-La web no usa ilustraciones ni fotos: la portada es el árbol de partículas
+La web no usa fotos: la portada es el árbol de partículas
 (ver abajo), que marca la estética de todo lo demás. La profundidad
 de las secciones se construye con CSS (color, luz, líneas y tipografía), no
 con imágenes.

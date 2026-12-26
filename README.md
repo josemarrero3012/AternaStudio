@@ -44,7 +44,7 @@ Las dos demos de GitHub Pages se vuelven a publicar solas cada vez que se sube a
 - Pulí el acabado de toda la web: al cambiar de página, un velo de noche sube con una raíz de luz en el borde y el símbolo en el centro, y la nueva página entra desde debajo; todas las secciones llevan la misma etiqueta (un nodo con su raíz de luz y el número en orquídea); los titulares equilibran sus líneas y los párrafos evitan las viudas; el bloque de contacto final alinea texto y botón, y las páginas legales tienen un índice fijo que marca el apartado que se está leyendo.
 - Llevé el diseño de las tarjetas de «Estudio» (marco con el degradado del logo y motas de luz, texto blanco arriba y el dibujo en un panel casi negro) a toda la web: servicios de la portada y de /servicios, planes (el precio va en el panel), creencias de /estudio, ejemplos y el formulario de contacto. Para que las secciones no se sientan como bloques pegados, las partículas del árbol siguen flotando por toda la web en una capa de polvo de luz con paralaje, y los bloques que aparecían de golpe ahora entran al hacer scroll.
 - Redibujé los dibujos de los servicios y de las creencias de /estudio con el mismo nivel que los de «Estudio» (escenas reconocibles con su bucle: la ventana de una web, la búsqueda con tu resultado subiendo, los servidores con el escudo, el teléfono con la voz; la lupa sobre la rotura, las barras con su cifra real y la curva del movimiento). Las etiquetas de sección («01 — Estudio») son más grandes, y el texto pasa de Archivo a Geist, de la misma familia que la mono de las etiquetas; los titulares siguen en Fraunces.
-- La web pasa a contarse como **un día con tu web**. Los cuatro servicios ya no son tarjetas: cada uno tiene su hora y su cielo (el diseño web al amanecer, el SEO a mediodía, el asistente telefónico al cerrar y el mantenimiento de madrugada) y se prueba en vez de explicarse. El visitante escribe el nombre de su negocio y lo ve en un boceto de su web, en el buscador, en una llamada y en el registro de la noche; con un botón, lo que ha elegido llega escrito al formulario. Las fichas de servicio viven bajo ese mismo cielo, y el cierre de cada página es el amanecer siguiente.
+- La web pasa a contarse como **un día con tu web**. Cada servicio tiene su hora (el diseño web al amanecer, el SEO a mediodía, el asistente telefónico al cerrar y el mantenimiento de madrugada) y se prueba en vez de explicarse. Detrás hay un solo paisaje de noche con el árbol de la portada: al bajar, el reloj corre, el sol cruza el cielo y la luz cambia poco a poco, sin cortes de color. El visitante escribe el nombre de su negocio y lo ve en un boceto de su web, en el buscador, en una llamada y en el registro de la noche; con un botón, lo que ha elegido llega escrito al formulario. Las fichas de servicio abren bajo ese mismo cielo, y el cierre de cada página es el amanecer siguiente.
 - Las etiquetas dejan de ir en mayúsculas y monoespaciada (una fuente menos que descargar), y la portada dice qué hacemos y ofrece dos caminos desde el primer momento.
 
 ## Cómo está organizada
@@ -53,9 +53,9 @@ Quería que cambiar algo fuera fácil sin tener que buscar por todo el código, 
 
 - Todos los textos, en español, inglés, neerlandés y alemán, están en `src/lib/dict.ts`; los de «Un día con tu web», en `src/lib/texts/day.ts`.
 - Los precios de los servicios, en `src/lib/pricing.ts`.
-- Los colores, las tipografías y los espacios, en `src/styles/tokens.css`; los cielos de cada hora, en `src/styles/day.css`.
+- Los colores, las tipografías y los espacios, en `src/styles/tokens.css`; la luz de cada hora, en `src/lib/sky/config.ts`.
 
-La web no usa fotos ni ilustraciones. La portada es el árbol de partículas, dibujado en el navegador, y la profundidad del resto de secciones está hecha con CSS: color, luz, líneas y tipografía.
+La web no usa fotos. El árbol de partículas y el paisaje se dibujan en el navegador, las imágenes del boceto son SVG que toman los colores del estilo elegido, y el resto está hecho con CSS: luz, líneas y tipografía.
 
 ## Con qué está hecha
 

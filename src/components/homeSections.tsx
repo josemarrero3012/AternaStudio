@@ -7,13 +7,15 @@ import { useEffect, useRef } from "react";
 import { Link, useI18n } from "@/lib/i18n";
 import { gsap, prefersReducedMotion, registerGsap } from "@/lib/motion";
 import { useReveal } from "@/lib/reveal";
+import { PILLAR_GLYPHS } from "./glyphs";
 import { ArrowRight } from "./icons";
 import { ApproachRail } from "./ApproachRail";
 import { MethodRoot } from "./MethodRoot";
 import { Rootlets } from "./Rootlets";
+import { Trace } from "./Trace";
 import { WordReveal } from "./WordReveal";
 
-/** Home: quiénes somos. Los tres compromisos son una lista, no un catálogo. */
+/** Home: quiénes somos, con los tres compromisos y su dibujo de luz. */
 export function StudioStatement() {
   const { t } = useI18n();
   const body = useReveal({ selector: "[data-r]", y: 24, stagger: 0.12 });
@@ -32,7 +34,12 @@ export function StudioStatement() {
         </div>
         <ul className="pillars">
           {t.studioHome.pillars.map((p, i) => (
-            <li className="pillar" key={i} data-r>
+            <li className="pillar tile" key={i} data-r data-spot>
+              {PILLAR_GLYPHS[i] ? (
+                <span className="tile__art">
+                  <Trace drawing={PILLAR_GLYPHS[i]} size="xl" />
+                </span>
+              ) : null}
               <h3 className="t-title">{p.title}</h3>
               <p className="t-body muted">{p.body}</p>
             </li>

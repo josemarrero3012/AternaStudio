@@ -81,9 +81,6 @@ const es = {
     mantenimiento: { title: "Duermes, y alguien vigila", body: "Copias, actualizaciones y avisos mientras tú no miras. Así es una noche cualquiera." },
   },
   web: {
-    desktop: "Ordenador",
-    mobile: "Móvil",
-    view: "Ver en",
     preview: "Boceto de la web de {name}",
     note: "Es un boceto automático con textos de ejemplo. La de verdad la pensamos contigo.",
     want: "Quiero hablar de la mía",
@@ -204,9 +201,6 @@ const en: DayDict = {
     mantenimiento: { title: "You sleep, and someone keeps watch", body: "Backups, updates and alerts while you are not looking. This is an ordinary night." },
   },
   web: {
-    desktop: "Desktop",
-    mobile: "Mobile",
-    view: "View on",
     preview: "Sketch of {name}’s website",
     note: "This is an automatic sketch with sample text. We design the real one with you.",
     want: "Let’s talk about mine",
@@ -325,9 +319,6 @@ const nl: DayDict = {
     mantenimiento: { title: "Jij slaapt, en iemand waakt", body: "Back-ups, updates en meldingen terwijl jij niet kijkt. Zo ziet een gewone nacht eruit." },
   },
   web: {
-    desktop: "Computer",
-    mobile: "Mobiel",
-    view: "Bekijk op",
     preview: "Schets van de website van {name}",
     note: "Dit is een automatische schets met voorbeeldteksten. De echte bedenken we samen met jou.",
     want: "Ik wil het over de mijne hebben",
@@ -446,9 +437,6 @@ const de: DayDict = {
     mantenimiento: { title: "Sie schlafen, und jemand wacht", body: "Backups, Updates und Meldungen, während Sie nicht hinsehen. So sieht eine gewöhnliche Nacht aus." },
   },
   web: {
-    desktop: "Computer",
-    mobile: "Handy",
-    view: "Ansicht",
     preview: "Entwurf der Website von {name}",
     note: "Das ist ein automatischer Entwurf mit Beispieltexten. Die echte Website entwickeln wir mit Ihnen.",
     want: "Über meine Website sprechen",

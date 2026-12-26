@@ -546,6 +546,43 @@ export function buildShapes(mask: Mask, count: number): Shapes {
   return { count, glow, start, tree, roots, final, rand, tone };
 }
 
+/**
+ * Solo el árbol final, para verlo de lejos en el paisaje (lib/sky): posición y,
+ * en `rand`, azar, fase, tamaño y si es hoja (1) o madera (0). No necesita la
+ * silueta del símbolo.
+ */
+export function buildDistantTree(count: number) {
+  const r = rng(SEED);
+  const natural = growNaturalTree(r);
+  const pickWood = segmentPicker(natural.wood);
+  const position = new Float32Array(count * 3);
+  const rand = new Float32Array(count * 4);
+  for (let i = 0; i < count; i++) {
+    const o3 = i * 3;
+    const o4 = i * 4;
+    const leaf = r() < 0.62;
+    rand[o4] = r();
+    rand[o4 + 1] = r();
+    rand[o4 + 2] = 0.55 + Math.pow(r(), 3) * 1.1;
+    rand[o4 + 3] = leaf ? 1 : 0;
+    if (leaf) {
+      const l = natural.leaves[Math.floor(r() * natural.leaves.length)];
+      position[o3] = l.x + gauss(r) * l.r * 0.55;
+      position[o3 + 1] = l.y + gauss(r) * l.r * 0.42;
+      position[o3 + 2] = l.z + gauss(r) * l.r * 0.55;
+    } else {
+      const w = pickWood(r());
+      const u = r();
+      const sp = w.r * Math.sqrt(r());
+      const a = r() * Math.PI * 2;
+      position[o3] = w.ax + (w.bx - w.ax) * u + Math.cos(a) * sp;
+      position[o3 + 1] = w.ay + (w.by - w.ay) * u + Math.sin(a) * sp * 0.4;
+      position[o3 + 2] = w.az + (w.bz - w.az) * u + Math.sin(a) * sp;
+    }
+  }
+  return { position, rand };
+}
+
 /** Carga la silueta (mismo origen; crossOrigin como la precarga, para reutilizarla). */
 export function loadMask(url: string) {
   return new Promise<Mask>((resolve, reject) => {
