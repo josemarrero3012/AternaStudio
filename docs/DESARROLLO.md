@@ -71,6 +71,10 @@ local: `NEXT_PUBLIC_BASE_PATH=/AternaStudio npm run build`.
 | Qué | Dónde |
 | --- | --- |
 | Textos ES/EN/NL/DE (todos) | `src/lib/dict.ts` |
+| Textos de «Un día con tu web» (4 idiomas) | `src/lib/texts/day.ts` |
+| Un día con tu web: escenas, demos y horas | `src/components/day/` (`sky.ts`: qué hora y qué cielo tiene cada servicio) |
+| El negocio del visitante (nombre, tipo, estilo) | `src/lib/guest.ts` (solo en su pestaña; no se envía) |
+| Cielos y demos; secciones y páginas | `src/styles/day.css`, `src/styles/pages.css` |
 | Precios | `src/lib/pricing.ts` |
 | Datos de contacto, URL | `src/lib/site.ts` |
 | Títulos y descripciones SEO (4 idiomas) | `src/lib/meta.ts` |
@@ -105,6 +109,17 @@ etiquetas `hreflang` de las cuatro versiones, y el sitemap las lista todas.
   (`public/en/.htaccess`…); sin prefijo, la española de la raíz. En la demo de
   GitHub Pages solo hay una 404, la española.
 
+## Cielos
+
+`data-sky="dawn | noon | dusk | night"` en un contenedor le pone el cielo de
+esa hora y cambia los tokens de superficie, texto, línea y botón
+(`src/styles/day.css`). Lo que va dentro se adapta solo: usa siempre
+`--on-surface-*`, `--hair*` y `--btn-*`, no colores fijos. La cabecera y el
+cursor pasan a tinta cuando tienen debajo un cielo claro (`LIGHT_SKY`).
+
+Lo que enseñan las demos son ejemplos, y se dice en cada una. No se ponen
+cifras ni resultados que parezcan de un cliente.
+
 ## Imágenes
 
 La web no usa ilustraciones ni fotos: la portada es el árbol de partículas
@@ -114,7 +129,7 @@ con imágenes.
 
 ## El recorrido de la portada
 
-La portada abre con una pantalla fijada de 600vh con el árbol de Aterna hecho
+La portada abre con una pantalla fijada de 520vh con el árbol de Aterna hecho
 de partículas (WebGL, sin librerías). Es la técnica de las portadas de
 partículas como la del tigre de TIGRIS: miles de puntos que dibujan una forma
 sacada de una imagen y que, con el scroll, se deshacen y se rehacen en otra.
@@ -148,7 +163,7 @@ sacada de una imagen y que, con el scroll, se deshacen y se rehacen en otra.
 - **Composición de la entrada** (como la de TIGRIS, sin antetítulo):
   «ATERNA» enorme sobre el árbol, el lema (el `h1`) debajo, «Desliza para
   descubrir» abajo y «Empezar un proyecto» abajo a la izquierda, solo
-  texto y pegado al borde (mientras, no va en la cabecera). El nombre
+  con qué hacemos y un enlace para probarlo (mientras, no va en la cabecera). El nombre
   se va en cuanto empieza el scroll y entonces aparece el logo de la cabecera
   (mientras se ve el nombre, la cabecera va sin logo).
 - **Entrada**: sin pantalla de carga. La página se ve en cuanto llega: las

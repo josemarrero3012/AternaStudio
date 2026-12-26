@@ -72,8 +72,7 @@
   /* Tipografía */
   --font-display: var(--font-fraunces), "Times New Roman", serif;
   --font-ui: var(--font-geist), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
-  --t-hero: clamp(2.75rem, 1.125rem + 6.25vw, 6.75rem);
+  --t-hero: clamp(2.75rem, 1.2rem + 6vw, 6.5rem);
   --t-display: clamp(2.125rem, 1.15rem + 4.6vw, 4.75rem);
   --t-title: clamp(1.6875rem, 1.35rem + 1.6vw, 2.75rem);
   --t-card: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
@@ -92,7 +91,6 @@
   --ls-display: -0.016em;
   --ls-title: -0.02em;
   --ls-lead: -0.01em;
-  --ls-label: 0.16em;
   --measure: 62ch;
 
   /* Espacio (escala de 4/8 px) */
@@ -160,7 +158,7 @@
 
   /* Recorrido de la portada (Journey.tsx, styles/journey.css). Sus medidas
      van en px de diseño: --u (ver journey.css). */
-  --journey-scene-h: 600vh;
+  --journey-scene-h: 520vh;
   --journey-stage: #0b0d26; /* detrás del lienzo mientras se forman las partículas (es el fondo del shader) */
   /* Velo sobre la escena: algo arriba (cabecera), mucho abajo (textos), y
      en el borde inferior, la noche de la página para fundirse con lo que sigue. */

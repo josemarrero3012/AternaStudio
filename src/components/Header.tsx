@@ -9,6 +9,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExter
 import { LOCALES, LOCALE_NAMES, localePath, stripLocale } from "@/lib/locales";
 import { Link, useI18n } from "@/lib/i18n";
 import { site } from "@/lib/site";
+import { LIGHT_SKY } from "./day/sky";
 import { ArrowRight } from "./icons";
 
 /**
@@ -140,7 +141,6 @@ function MobileMenu() {
                 aria-current={stripLocale(pathname).startsWith(item.href) ? "page" : undefined}
                 onClick={close}
               >
-                <span className="menu-panel__index t-index">{String(i + 1).padStart(2, "0")}</span>
                 {item.label}
               </Link>
             </li>
@@ -185,26 +185,36 @@ export function Header() {
   const pathname = usePathname();
   const { t } = useI18n();
   const [scrolled, setScrolled] = useState(false);
+  // Lo que pasa por debajo de la cabecera: noche o un cielo claro (day.css).
+  const [tone, setTone] = useState<"dark" | "light">("dark");
 
   useEffect(() => {
     let raf = 0;
     const update = () => {
       raf = 0;
       setScrolled(window.scrollY > 24);
+      const line = 40; // media cabecera
+      const light = Array.from(document.querySelectorAll("main " + LIGHT_SKY.replace(", ", ", main "))).some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top <= line && r.bottom > line;
+      });
+      setTone(light ? "light" : "dark");
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
     };
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
     };
   }, [pathname]);
 
   return (
-    <header className="header" data-scrolled={scrolled}>
+    <header className="header" data-scrolled={scrolled} data-tone={tone}>
       <div className="container header__inner">
         <Link href="/#inicio" className="header__brand" aria-label={`${site.name} — ${t.a11y.home}`}>
           <Image src={withBase("/brand/aterna-symbol-light-80.webp")} alt="" width={80} height={80} priority className="header__symbol" />

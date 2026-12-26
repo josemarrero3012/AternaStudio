@@ -21,6 +21,7 @@ import { CURSOR_SMOOTHING } from "@/lib/journey/config";
 import { damp } from "@/lib/journey/motion";
 import { basePath, withBase } from "@/lib/base";
 import { site } from "@/lib/site";
+import { LIGHT_SKY } from "./day/sky";
 
 /**
  * Antes de pintar nada (va en línea al principio del <body>): marca si hay
@@ -76,6 +77,8 @@ export function Cursor() {
       // La etiqueta conserva su texto mientras se desvanece.
       if (words) text.textContent = words;
       el.dataset.label = words ? "true" : "false";
+      // Sobre un cielo claro, el anillo va en tinta.
+      el.dataset.tone = (e.target as Element | null)?.closest(LIGHT_SKY) ? "light" : "dark";
     };
     const hide = () => {
       el.dataset.visible = "false";
@@ -108,39 +111,6 @@ export function Cursor() {
       <span ref={label} className="cursor__label" />
     </div>
   );
-}
-
-/**
- * Foco de luz en las tarjetas: un solo listener para toda la página que
- * pasa la posición del puntero (--mx, --my) al `[data-spot]` que hay debajo.
- * El brillo lo pinta el CSS.
- */
-export function Spotlight() {
-  useEffect(() => {
-    if (isCoarsePointer()) return;
-    let raf = 0;
-    let last: PointerEvent | null = null;
-    const apply = () => {
-      raf = 0;
-      const e = last;
-      const card = (e?.target as Element | null)?.closest<HTMLElement>("[data-spot]");
-      if (!e || !card) return;
-      const r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      card.style.setProperty("--my", `${e.clientY - r.top}px`);
-    };
-    const onMove = (e: PointerEvent) => {
-      last = e;
-      if (!raf) raf = requestAnimationFrame(apply);
-    };
-    window.addEventListener("pointermove", onMove, { passive: true });
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("pointermove", onMove);
-    };
-  }, []);
-
-  return null;
 }
 
 export function SmoothScroll({ children }: { children: ReactNode }) {

@@ -7,6 +7,8 @@
 
 @import "../styles/tokens.css";
 @import "../styles/journey.css";
+@import "../styles/day.css";
+@import "../styles/pages.css";
 
 /* Base -------------------------------------------------------------------- */
 
@@ -146,10 +148,7 @@ h4 {
   padding: var(--s-3) var(--s-5);
   background: var(--text-hi);
   color: var(--ink);
-  font-family: var(--font-mono);
   font-size: var(--t-label);
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
   transition: top var(--d-micro) var(--e-out);
 }
 
@@ -217,32 +216,19 @@ html.lenis body {
     linear-gradient(180deg, var(--night-0) 0%, var(--night-1) 30%, var(--night-1) 70%, var(--night-0) 100%);
 }
 
-/* La más luminosa: cierre de página, donde se pide el contacto. */
-.band-aurora {
-  --glow: var(--violet);
-}
-.band-aurora {
-  --band:
-    radial-gradient(calc(var(--col) * 1.4) 45% at calc(50% - var(--col) * 0.4) 58%, color-mix(in srgb, var(--violet) 18%, transparent), transparent 70%),
-    radial-gradient(calc(var(--col) * 1.1) 40% at calc(50% + var(--col) * 0.7) 40%, color-mix(in srgb, var(--indigo) 20%, transparent), transparent 70%),
-    linear-gradient(180deg, var(--night-0) 0%, var(--night-3) 45%, var(--night-2) 75%, var(--night-0) 100%);
-}
-
 /* Sobre cada banda, una luz difusa que deriva muy despacio (solo transform).
    La capa cubre la sección y una máscara la apaga antes de los bordes
    superior e inferior; la deriva vertical (4 %) es menor que esa zona
    apagada, así que la luz nunca se corta en la unión con otra sección. */
 .band-indigo,
-.band-violet,
-.band-aurora {
+.band-violet {
   position: relative;
   isolation: isolate;
   overflow: clip;
 }
 
 .band-indigo::before,
-.band-violet::before,
-.band-aurora::before {
+.band-violet::before {
   content: "";
   position: absolute;
   /* Más ancha que la sección: la deriva lateral no deja hueco. */
@@ -272,12 +258,6 @@ html.lenis body {
   animation-duration: 32s;
 }
 
-.band-aurora::before {
-  --orb-x: -0.45;
-  --orb-y: 52%;
-  animation-duration: 22s;
-}
-
 @keyframes glow-drift {
   from {
     transform: translate3d(0, -2%, 0);
@@ -295,13 +275,6 @@ html.lenis body {
   padding-top: 0;
 }
 
-/* Dos secciones seguidas sobre la misma superficie no suman sus márgenes:
-   Casos de uso y Servicios van las dos sobre la noche base y, sin esto,
-   quedaba el doble de vacío entre ellas. */
-.cases + .services {
-  padding-top: 0;
-}
-
 /* Entre «Estudio» y el método quedaba demasiado vacío: el cierre grande
    del estudio más la entrada del método (o el centrado del rail fijado). */
 .studio {
@@ -310,14 +283,6 @@ html.lenis body {
 
 .studio + .approach:not([data-rail="on"]) {
   padding-top: calc(var(--section-y) * 0.6);
-}
-
-/* El cierre no suma su margen grande al de la sección anterior: quedaban
-   ~380 px vacíos bajo «Ver todos los servicios». La misma cadencia en todas
-   las páginas que acaban en él (portada, servicios, cada ficha, estudio):
-   el filete de su antetítulo ya marca el cambio. */
-.section + .final-cta {
-  padding-top: var(--block-y);
 }
 
 .hairline {
@@ -395,16 +360,12 @@ html.lenis body {
 }
 
 .t-label {
-  font-family: var(--font-mono);
-  font-size: var(--t-label);
-  font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
+  font-size: var(--t-small);
+  font-weight: 450;
+  line-height: 1.3;
 }
 
 .t-index {
-  font-family: var(--font-mono);
   font-size: var(--t-label);
   line-height: 1;
   letter-spacing: 0.1em;
@@ -463,9 +424,8 @@ html.lenis body {
   gap: var(--s-2);
   min-height: 48px;
   font-family: var(--font-ui);
-  font-size: var(--t-small);
+  font-size: 0.9375rem;
   font-weight: 500;
-  letter-spacing: 0.02em;
   cursor: pointer;
 }
 
@@ -477,7 +437,6 @@ html.lenis body {
   border-radius: var(--r-pill);
   color: var(--btn-fg);
   background-color: var(--btn-bg);
-  text-transform: uppercase;
   transition:
     background-color var(--d-micro) var(--e-out),
     border-color var(--d-micro) var(--e-out),
@@ -581,27 +540,6 @@ html.lenis body {
   font-weight: 500;
   letter-spacing: 0.02em;
   color: var(--on-surface-hi);
-}
-
-/* Precio: es información, no una etiqueta. Sans con cifras tabulares;
-   "desde" y la unidad, en segundo plano. */
-.price-tag {
-  display: inline-block;
-  font-family: var(--font-ui);
-  font-variant-numeric: tabular-nums;
-  color: var(--on-surface-hi);
-}
-
-.price-tag::first-letter {
-  text-transform: uppercase;
-}
-
-.price-tag__soft {
-  color: var(--on-surface-mid);
-}
-
-.price-tag__amount {
-  font-weight: 500;
 }
 
 .check {
@@ -1035,34 +973,6 @@ html[data-veil="cover"] .page-veil {
   }
 }
 
-/* El filamento del antetítulo se dibuja desde su nodo. */
-.eyebrow[data-reveal="in"] {
-  animation-name: reveal-fade;
-}
-
-.eyebrow[data-reveal="in"]::before {
-  animation: eyebrow-draw 1.3s var(--e-aterna) both;
-  animation-delay: calc(var(--ri, 0) * 90ms + 0.1s);
-}
-
-@keyframes reveal-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes eyebrow-draw {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
 /* Cursor (Chrome.tsx): un anillo de vidrio con un punto, que sigue al
    puntero con algo de retraso, crece sobre enlaces y botones y, sobre un
    elemento con data-cursor-label, dice qué hace. Solo con ratón, y cuando ya
@@ -1120,11 +1030,8 @@ html[data-intro="on"] .cursor[data-visible="true"] {
   position: absolute;
   top: 26px;
   left: 0;
-  font-family: var(--font-mono);
   font-size: 11px;
   line-height: 1.2;
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
   white-space: nowrap;
   color: var(--text-hi);
   text-shadow: 0 1px 8px #0000008c;
@@ -1837,15 +1744,6 @@ body[data-menu="open"] .assistant__orb {
 }
 
 /* En las filas y tarjetas que reaccionan al puntero, el icono se enciende. */
-@media (hover: hover) {
-  :is(a.service__inner, .svc-card):hover .trace__glow {
-    transform: scale(1.4);
-  }
-
-  :is(a.service__inner, .svc-card):hover .trace__halo {
-    opacity: 0.32;
-  }
-}
 
 /* Cabeceras de sección y página ------------------------------------------ */
 
@@ -1871,65 +1769,8 @@ body[data-menu="open"] .assistant__orb {
   padding-block: var(--head-top) var(--block-y);
 }
 
-/* Luz de entrada: las páginas interiores sin una banda bajo la cabecera
-   abren con un eco del foco del vídeo, arriba a la derecha de la columna.
-   Una sola capa quieta, a todo el ancho, que se apaga justo en el borde
-   inferior de la cabecera (o a 760 px): nunca se corta con lo siguiente.
-   El núcleo violeta es un círculo (≤504 px): en móvil, una elipse alta se
-   veía como una franja pegada al borde. */
-.page-head--lit {
-  position: relative;
-  isolation: isolate;
-}
-
-.page-head--lit::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  inset-inline: calc(50% - 50vw);
-  z-index: -1;
-  height: min(100%, 760px);
-  background:
-    radial-gradient(circle calc(var(--col) * 0.7) at calc(50% + var(--col) * 0.66) 0%, color-mix(in srgb, var(--violet) 12%, transparent), transparent),
-    radial-gradient(calc(var(--col) * 1.4) 100% at calc(50% + var(--col) * 0.56) 0%, color-mix(in srgb, var(--indigo) 20%, transparent), transparent);
-  pointer-events: none;
-}
-
 .page-head__eyebrow {
   margin-bottom: var(--s-5);
-}
-
-/* Antetítulo: la misma firma en toda la web. Una raíz de luz que nace en un
-   nodo orquídea y se apaga hacia el texto; el número, en orquídea. */
-/* Más grande que el resto de etiquetas (13 px): es lo que abre cada
-   sección y tiene que leerse a la primera. */
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: var(--s-4);
-  font-size: clamp(0.875rem, 0.8rem + 0.3vw, 1.0625rem);
-  letter-spacing: 0.14em;
-  color: var(--on-surface-hi);
-}
-
-.eyebrow::before {
-  content: "";
-  flex: none;
-  width: 56px;
-  height: 9px;
-  background:
-    radial-gradient(circle at 4.5px 50%, var(--orchid) 0 3px, color-mix(in srgb, var(--orchid) 40%, transparent) 3.5px, transparent 5px),
-    linear-gradient(90deg, color-mix(in srgb, var(--orchid) 90%, transparent), color-mix(in srgb, var(--violet) 55%, transparent) 45%, transparent) 0 50% / 100% 1px no-repeat;
-  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--violet) 75%, transparent));
-}
-
-.eyebrow__n {
-  color: var(--orchid);
-}
-
-.eyebrow__sep {
-  color: var(--on-surface-low);
-  opacity: 0.6;
 }
 
 .page-head__lead {
@@ -1945,53 +1786,8 @@ body[data-menu="open"] .assistant__orb {
 
 /* Estudio (home) ---------------------------------------------------------- */
 
-.studio__inner {
-  display: flex;
-  flex-direction: column;
-}
-
-.studio__eyebrow {
-  margin-bottom: var(--s-5);
-}
-
-.studio__body {
-  margin-top: var(--block-y);
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-5);
-  max-width: var(--measure);
-}
-
 /* Escritorio: titular a la izquierda y cuerpo a la derecha, alineado con el
    final del titular. */
-@media (min-width: 1024px) {
-  .studio__inner {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--gutter);
-  }
-
-  .studio__eyebrow {
-    grid-column: 1 / -1;
-  }
-
-  .studio__title {
-    grid-column: 1 / span 7;
-    grid-row: 2;
-  }
-
-  .studio__body {
-    grid-column: 8 / span 5;
-    grid-row: 2;
-    align-self: end;
-    margin-top: 0;
-  }
-
-  .pillars {
-    grid-column: 1 / -1;
-    grid-row: 3;
-  }
-}
 
 /* Tarjetas de marca ---------------------------------------------------------
    El diseño de los pilares de «01 — Estudio», para toda la web (servicios,
@@ -2000,195 +1796,6 @@ body[data-menu="open"] .assistant__orb {
    arriba y el dibujo, el precio o el formulario en un panel casi negro
    (.aurora-panel), donde el trazo y el pulso violeta ganan contraste.
    --soft baja la intensidad para dar ritmo a una fila o una rejilla. */
-.aurora-card {
-  --card-a: color-mix(in srgb, var(--indigo) 88%, #000);
-  --card-b: color-mix(in srgb, var(--violet) 82%, var(--indigo));
-  --card-rose: color-mix(in srgb, var(--orchid) 38%, transparent);
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  border: 1px solid color-mix(in srgb, #fff 14%, transparent);
-  border-radius: var(--r-frame);
-  background:
-    radial-gradient(90% 55% at 100% 100%, var(--card-rose), transparent 70%),
-    linear-gradient(160deg, var(--card-a) 0%, var(--card-b) 100%);
-  box-shadow: var(--shadow-card);
-  color: #fff;
-}
-
-.aurora-card--soft {
-  --card-a: color-mix(in srgb, var(--indigo) 62%, var(--night-2));
-  --card-b: color-mix(in srgb, var(--violet) 58%, var(--night-2));
-  --card-rose: color-mix(in srgb, var(--orchid) 22%, transparent);
-}
-
-/* Motas de luz, quietas. */
-.aurora-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent),
-    radial-gradient(1px 1px at 34% 9%, #ffffffb3, transparent),
-    radial-gradient(2px 2px at 78% 14%, #ffffffd9, transparent),
-    radial-gradient(1px 1px at 91% 31%, #ffffff99, transparent),
-    radial-gradient(1.5px 1.5px at 58% 27%, #ffffffb3, transparent),
-    radial-gradient(1px 1px at 22% 40%, #ffffff80, transparent),
-    radial-gradient(1.5px 1.5px at 86% 52%, #ffffffa6, transparent),
-    radial-gradient(1px 1px at 6% 63%, #ffffff8c, transparent),
-    radial-gradient(1px 1px at 48% 88%, #ffffff8c, transparent),
-    radial-gradient(1.5px 1.5px at 94% 84%, #ffffffa6, transparent);
-  opacity: 0.9;
-}
-
-/* Sobre el marco de color, todo el texto en blanco (el gris de la noche se
-   perdía sobre el violeta). */
-.aurora-card :is(.muted, .dim, .t-label, .service__includes, .price-tag__soft) {
-  color: color-mix(in srgb, #fff 82%, transparent);
-}
-
-.aurora-card .check {
-  color: #fff;
-}
-
-/* El panel negro, con un filete de luz en el borde de arriba. */
-.aurora-panel {
-  position: relative;
-  border: 1px solid color-mix(in srgb, #fff 7%, transparent);
-  border-radius: var(--r-panel);
-  background:
-    radial-gradient(closest-side, color-mix(in srgb, var(--violet) 12%, transparent), transparent),
-    #07081a;
-  box-shadow: 0 18px 40px -20px #000000b3;
-  color: var(--on-surface-hi);
-}
-
-.aurora-panel::before {
-  content: "";
-  position: absolute;
-  top: -1px;
-  left: 14%;
-  right: 14%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--lavender) 80%, transparent), color-mix(in srgb, var(--orchid) 80%, transparent), transparent);
-  transition: left var(--d-std) var(--e-aterna), right var(--d-std) var(--e-aterna), opacity var(--d-std) var(--e-out);
-}
-
-/* Dentro del panel, el texto vuelve a los tonos de la noche. */
-.aurora-panel :is(.muted, .dim, .t-label) {
-  color: var(--on-surface-mid);
-}
-
-/* Las que son enlace: se elevan, el marco gana luz y el filete del panel se
-   abre a lo ancho. */
-a.aurora-card {
-  transition:
-    transform var(--d-std) var(--e-aterna),
-    box-shadow var(--d-std) var(--e-out),
-    border-color var(--d-std) var(--e-out);
-}
-
-@media (hover: hover) {
-  a.aurora-card:hover {
-    transform: translateY(-4px);
-    border-color: color-mix(in srgb, #fff 26%, transparent);
-    box-shadow: var(--shadow-card-hover);
-  }
-
-  a.aurora-card:hover .aurora-panel::before {
-    left: 4%;
-    right: 4%;
-  }
-
-  a.aurora-card:hover .arrow {
-    transform: var(--arrow-nudge);
-  }
-}
-
-/* Tres compromisos del estudio. */
-.pillars {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--gutter);
-  margin-top: var(--section-y);
-}
-
-.pillar {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-3);
-  padding: var(--s-6);
-}
-
-/* Titular (.t-card), texto (.t-small) y aire hasta el panel: lo mismo en
-   pilares, servicios de la portada y tarjetas de /servicios. */
-.pillar__title {
-  margin-bottom: var(--s-1);
-  color: #fff;
-}
-
-.pillar__body {
-  margin-bottom: var(--s-4);
-  color: color-mix(in srgb, #fff 84%, transparent);
-}
-
-/* Escenario del icono en las tarjetas (pilares y servicios): centrado, a
-   doble tamaño, con una luz suave detrás y un filete que lo separa del
-   texto. */
-.pillar__stage,
-.svc-card__stage {
-  display: flex;
-  justify-content: center;
-  padding-block: var(--s-4) var(--s-6);
-  margin-bottom: var(--s-3);
-  border-bottom: 1px solid var(--hair);
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--violet) 14%, transparent), transparent);
-}
-
-/* En las tarjetas de marca, el escenario es el panel negro del pie. */
-.aurora-card :is(.pillar__stage, .svc-card__stage) {
-  align-items: center;
-  margin-top: auto;
-  margin-bottom: 0;
-  padding: var(--s-7) var(--s-5);
-  border: 1px solid color-mix(in srgb, #fff 7%, transparent);
-  background:
-    radial-gradient(closest-side, color-mix(in srgb, var(--violet) 12%, transparent), transparent),
-    #07081a;
-}
-
-@media (min-width: 768px) {
-  .pillars {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-/* Cabecera de Servicios: titular y, al lado, el enlace al catálogo. */
-.services__head {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--s-5);
-  margin-bottom: var(--block-y);
-}
-
-.services__head > .section-head {
-  margin-bottom: 0;
-}
-
-@media (min-width: 1024px) {
-  .services__head {
-    flex-direction: row;
-    align-items: flex-end;
-    justify-content: space-between;
-  }
-
-  .services__all {
-    flex: none;
-  }
-}
 
 /* Casos de uso -------------------------------------------------------------- */
 
@@ -2290,111 +1897,6 @@ a.aurora-card {
 }
 
 /* Servicios de la portada: tarjetas de marca en rejilla de 2×2 ---------- */
-
-.services__list {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--gutter);
-}
-
-.service {
-  display: flex;
-}
-
-.service__inner {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-3);
-  width: 100%;
-  padding: var(--s-6);
-}
-
-.service__head {
-  display: flex;
-  align-items: baseline;
-  gap: var(--s-4);
-}
-
-.service__index {
-  color: color-mix(in srgb, #fff 70%, transparent);
-  transition: color var(--d-micro) var(--e-out);
-}
-
-.service__title {
-  color: #fff;
-}
-
-.service__lead {
-  max-width: 52ch;
-  margin-bottom: var(--s-4);
-  color: color-mix(in srgb, #fff 84%, transparent);
-}
-
-.service__wire {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: var(--s-7) var(--s-5);
-}
-
-/* Tres puntos de «Qué incluye» de la ficha del servicio. */
-.service__includes {
-  display: grid;
-  gap: var(--s-2);
-  margin-block: var(--s-4) var(--s-5);
-}
-
-.service__includes li {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-}
-
-/* Precio y llamada al pie, sobre un filete: el mismo pie que .svc-card__foot. */
-.service__meta,
-.svc-card__foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s-2) var(--s-5);
-  padding-top: var(--s-4);
-  border-top: 1px solid color-mix(in srgb, #fff 16%, transparent);
-}
-
-.service__meta {
-  margin-top: auto;
-}
-
-/* El pie se decide por el ancho de la tarjeta, no por lo que mide cada
-   texto: así todas las tarjetas de una fila acaban igual (antes, en una
-   misma fila, unas llevaban importe y llamada en una línea y otras en dos).
-   Con 340 px de ancho útil caben en una línea en los cuatro idiomas (el
-   más largo, en alemán, mide unos 330). */
-.service__inner,
-.svc-card {
-  container: card / inline-size;
-}
-
-@container card (max-width: 339px) {
-  .service__meta,
-  .svc-card__foot {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
-
-@media (min-width: 768px) {
-  .services__list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (hover: hover) {
-  .service:hover .service__index {
-    color: #fff;
-  }
-}
 
 /* Método ------------------------------------------------------------------ */
 
@@ -2501,7 +2003,6 @@ a.aurora-card {
 .phase[data-on="true"]::before {
   -webkit-text-stroke-color: color-mix(in srgb, var(--lavender) 36%, transparent);
 }
-
 
 .phase__index {
   display: block;
@@ -3172,102 +2673,13 @@ a.aurora-card {
 
 /* Llamada final (contacto) ---------------------------------------------- */
 
-/* Marca editorial en el margen superior, sobre un filete. */
-.final-cta__marks {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--s-3) var(--s-6);
-  padding-bottom: var(--s-4);
-  margin-bottom: var(--block-y);
-  border-bottom: 1px solid var(--hair);
-}
-
-.final-cta__title {
-  max-width: 17ch;
-}
-
-.final-cta__copy {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-3);
-  margin-top: var(--block-y);
-}
-
-.final-cta__contact {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--s-7);
-  min-width: 0;
-  margin-top: var(--s-8);
-  padding-top: var(--s-6);
-  border-top: 1px solid var(--hair);
-}
-
-.final-cta__mail {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-2);
-  max-width: 100%;
-}
-
-.final-cta__inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-}
-
 /* Escritorio: titular a lo ancho; texto y contacto debajo, en dos columnas. */
-@media (min-width: 1024px) {
-  .final-cta__inner {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--gutter);
-    align-items: start;
-  }
-
-  .final-cta__marks {
-    grid-column: 1 / -1;
-  }
-
-  .final-cta__title {
-    grid-column: 1 / span 9;
-    grid-row: 2;
-    max-width: none;
-  }
-
-  /* Texto y contacto, en dos columnas que arrancan a la vez sobre el mismo
-     filete: antes la entradilla caía al fondo, lejos del botón. */
-  .final-cta__copy {
-    grid-column: 1 / span 5;
-    grid-row: 3;
-    margin-top: var(--block-y);
-    padding-top: var(--s-6);
-    border-top: 1px solid var(--hair);
-  }
-
-  .final-cta__contact {
-    grid-column: 7 / -1;
-    grid-row: 3;
-    margin-top: var(--block-y);
-  }
-
-  .final-cta__next {
-    grid-column: 1 / -1;
-    grid-row: 4;
-  }
-}
 
 /* Qué pasa después de escribirnos (cierre y /contacto). */
 .next-steps {
   display: flex;
   flex-direction: column;
   gap: var(--s-5);
-}
-
-.final-cta__next {
-  margin-top: var(--section-y);
-  padding-top: var(--s-6);
-  border-top: 1px solid var(--hair);
 }
 
 /* Los pasos, unidos por un hilo (StepWire.ts, en el SVG .next-steps__wire,
@@ -3365,19 +2777,9 @@ a.aurora-card {
   opacity: 0.3;
 }
 
-.next-step__index {
-  color: var(--orchid);
-}
-
-/* Con el pulso en marcha, los números esperan apagados a que llegue. */
-.next-steps__flow[data-flow="on"] .next-step__index {
-  color: var(--text-low);
-}
-
 /* Titular serif pequeño sobre un párrafo: los pasos y las preguntas
    frecuentes de cada ficha. */
-.next-step__title,
-.svc-faq__q {
+.next-step__title {
   font-family: var(--font-display);
   font-size: var(--t-sub);
   font-weight: 500;
@@ -3696,663 +3098,22 @@ a.aurora-card {
 
 /* Página de servicios ----------------------------------------------------- */
 
-.svc-cards {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--gutter);
-}
-
-.svc-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-3);
-  padding: var(--s-6);
-}
-
-.svc-card__title {
-  color: #fff;
-}
-
-.svc-card__body {
-  max-width: 52ch;
-  margin-bottom: var(--s-4);
-  color: color-mix(in srgb, #fff 84%, transparent);
-}
-
-/* Importe y llamada al pie (reglas con .service__meta). Mismo cuerpo que en
-   la portada: con 20 px, el importe y la llamada no cabían en una línea en
-   «Otros servicios» y cada tarjeta de la fila acababa distinta. */
-.svc-card__foot {
-  margin-top: var(--s-4);
-}
-
 /* Tarjetas en rejilla: de dos desde 768 px; las filas de tres (otros
    servicios, planes), de tres desde 1024. En tableta, la tercera no se
    queda sola a la izquierda: va centrada bajo las dos, a su mismo ancho. */
-@media (min-width: 768px) {
-  .svc-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 768px) and (max-width: 1023px) {
-  :is(.svc-cards--three, .plans) > :last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-    justify-self: center;
-    width: calc((100% - var(--gutter)) / 2);
-  }
-}
-
-@media (min-width: 1024px) {
-  .svc-cards--three {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
 
 /* Página de producto ------------------------------------------------------ */
-
-.svc-head {
-  display: grid;
-  grid-template-columns: 1fr;
-  align-items: start;
-  gap: var(--s-6);
-}
-
-.svc-head__lead {
-  max-width: 46ch;
-}
-
-/* Migas: mismo aspecto que el antetítulo, con la sección enlazada. */
-.crumbs ol {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--s-2) var(--s-3);
-}
-
-/* La barra va tras cada miga (no delante): si la línea se parte, se queda
-   arriba y no encabeza la segunda línea. */
-.crumbs li:not(:last-child)::after {
-  content: "/";
-  margin-left: var(--s-3);
-  color: var(--on-surface-low);
-}
-
-.crumbs a {
-  color: var(--on-surface-mid);
-}
-
-.crumbs [aria-current="page"] {
-  color: var(--on-surface-hi);
-}
-
-/* Franja de precio bajo la cabecera: precio de salida a la izquierda y las
-   dos acciones a la derecha, entre filetes. */
-.svc-summary {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s-5) var(--s-7);
-  margin-top: var(--s-8);
-  padding-block: var(--s-5);
-  border-block: 1px solid var(--hair);
-}
-
-.svc-summary__price {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-2);
-}
-
-.svc-summary__price .price-tag {
-  font-size: 1.375rem;
-}
-
-.svc-summary__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--s-3) var(--s-6);
-}
-
-.other-svcs {
-  padding-top: 0;
-}
-
-.other-svcs__head {
-  margin-bottom: var(--s-7);
-}
-
-.svc-row {
-  display: grid;
-  grid-template-columns: 1fr;
-  align-items: start;
-  gap: var(--s-5);
-  position: relative;
-  padding-block: var(--row-y);
-}
-
-/* Separador alineado con el contenido (no con el borde de la ventana). */
-.svc-row::before,
-.svc-plans::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  inset-inline: var(--margin);
-  height: 1px;
-  background-color: var(--hair);
-}
-
-.svc-row--first {
-  padding-top: var(--block-y);
-}
-
-.svc-row--first::before {
-  content: none;
-}
-
-.svc-row__label {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-6);
-}
-
-/* Dibujo de cada ficha (ServiceTrace.tsx), bajo «El servicio», en su
-   panel negro. */
-.svc-trace {
-  display: flex;
-  justify-content: center;
-  width: min(100%, 320px);
-  padding: var(--s-7) var(--s-5);
-}
-
-/* En el panel negro los trazos nacen menos apagados: los dibujos son
-   escenas, no hilos que salen de la nada. */
-.aurora-panel .trace--icon .trace__from {
-  stop-opacity: 0.5;
-}
-
-.aurora-panel .trace--icon .trace__mid {
-  stop-opacity: 0.85;
-}
-
-/* El dibujo llena el panel como en los pilares, sea cual sea su ancho. */
-.aurora-panel .trace--xl {
-  width: min(78%, 330px);
-}
-
-.svc-prose {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-5);
-  max-width: 64ch;
-}
-
-.svc-list {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--s-4);
-}
-
-.svc-list li,
-.plan__features li {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-}
-
-.svc-report__body {
-  max-width: 52ch;
-  font-family: var(--font-display);
-  font-size: var(--t-card);
-  font-style: italic;
-  line-height: 1.3;
-  font-variation-settings: "opsz" 72;
-}
-
-.svc-examples__lead {
-  max-width: 60ch;
-  margin-bottom: var(--s-5);
-}
-
-.ex-cards {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--gutter);
-}
-
-.ex-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-2);
-  padding: var(--s-5) var(--s-6);
-}
-
-.ex-card__title {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s-2);
-  color: #fff;
-}
-
-.svc-plans {
-  position: relative;
-  padding-block: var(--row-y);
-}
-
-/* Banda de los planes: el espacio y el filete los pone .svc-plans. */
-.plans-band {
-  padding-block: 0;
-}
-
-.svc-plans__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--s-4);
-  margin-bottom: var(--s-7);
-}
-
-.svc-plans__note {
-  max-width: 46ch;
-}
-
-.plans {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--gutter);
-}
-
-/* Planes: tarjetas de marca. El recomendado, con el marco a plena luz; los
-   demás, suaves. El importe vive en el panel negro. */
-.plan {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-5);
-  padding: var(--s-6);
-  overflow: visible;
-}
-
-.plan .aurora-panel {
-  padding: var(--s-6) var(--s-5);
-}
-
-/* Vidrio: desenfoca lo que hay detrás (bandas y luces) y flota con sombra.
-   El foco de luz sigue al puntero (--mx, --my, ver Spotlight en Chrome.tsx). */
-[data-spot]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), var(--spot), transparent 65%);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--d-std) var(--e-out);
-}
-
-@media (hover: hover) {
-  [data-spot]:hover::after {
-    opacity: 1;
-  }
-}
-
-.plan--featured {
-  box-shadow:
-    var(--shadow-card),
-    0 30px 70px -30px color-mix(in srgb, var(--violet) 70%, transparent);
-}
-
-/* Con overflow visible (la pastilla sobresale), las motas se recortan
-   con el radio de la propia capa. */
-.plan.aurora-card::before {
-  border-radius: inherit;
-}
-
-/* Pastilla de tinta con borde de marca, como el botón de WhatsApp: el texto
-   blanco sobre el rosa del degradado se quedaba en 3,3:1. */
-.plan__badge {
-  position: absolute;
-  top: 0;
-  right: var(--s-6);
-  transform: translateY(-50%);
-  padding: 6px 12px;
-  border: 1px solid transparent;
-  border-radius: var(--r-pill);
-  background:
-    linear-gradient(var(--ink-raised), var(--ink-raised)) padding-box,
-    var(--brand-gradient-on-ink) border-box;
-  color: var(--text-hi);
-}
-
-@media (min-width: 1024px) {
-  .plan--featured {
-    transform: translateY(calc(var(--s-4) * -1));
-  }
-}
-
-.plan__head {
-  display: flex;
-  flex-direction: column;
-}
-
-.plan__name {
-  margin-bottom: var(--s-3);
-}
-
-.aurora-card .plan__name {
-  color: #fff;
-}
-
-.plan__price {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
-  font-variation-settings: "opsz" 144;
-  line-height: 1;
-  letter-spacing: var(--ls-title);
-  color: var(--on-surface-hi);
-}
-
-.plan__price--text {
-  line-height: 1.2;
-  text-wrap: balance;
-  font-size: clamp(1.6rem, 1.4rem + 0.8vw, 2rem);
-}
-
-.plan__prefix {
-  margin-right: 8px;
-  font-family: var(--font-ui);
-  font-size: var(--t-small);
-  letter-spacing: 0;
-  color: var(--on-surface-mid);
-}
-
-.plan__suffix {
-  margin-left: 4px;
-  font-family: var(--font-ui);
-  font-size: var(--t-small);
-  letter-spacing: 0;
-  color: var(--on-surface-mid);
-}
-
-.plan__unit {
-  margin-top: var(--s-3);
-}
-
-.plan__tagline {
-  min-height: 3em;
-  color: color-mix(in srgb, #fff 84%, transparent);
-}
-
-.plan__features {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-3);
-}
-
-.svc-faq__list {
-  display: grid;
-}
-
-.svc-faq__item {
-  padding-block: var(--s-5);
-  border-top: 1px solid var(--hair);
-}
-
-.svc-faq__item:first-child {
-  border-top: 0;
-  padding-top: 0;
-}
-
-/* Pregunta: el mismo titular pequeño que los pasos (.next-step__title). */
-.svc-faq__q {
-  margin-bottom: var(--s-3);
-}
-
-@media (min-width: 768px) {
-  .svc-head {
-    grid-template-columns: 1.5fr 1fr;
-    align-items: end;
-    gap: var(--s-8);
-  }
-
-  .svc-head .svc-summary {
-    grid-column: 1 / -1;
-  }
-
-  .svc-row {
-    grid-template-columns: minmax(200px, 1fr) minmax(0, 3fr);
-    gap: var(--s-8);
-  }
-
-
-  .svc-list,
-  .ex-cards {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .svc-list {
-    column-gap: var(--s-8);
-  }
-
-  .svc-faq__list {
-    grid-template-columns: 1fr 1fr;
-    column-gap: var(--s-8);
-  }
-
-  .svc-faq__item:nth-child(2) {
-    border-top: 0;
-    padding-top: 0;
-  }
-
-  .plans {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .plans[data-count="2"] {
-    max-width: 960px;
-  }
-}
 
 /* Escritorio: la ficha sobre la rejilla de 12 columnas, como el resto de la
    web. La entradilla, en la columna 8 (como el estudio, /estudio y
    /contacto); el cuerpo de cada fila, en la 5, y sus dos columnas
    interiores en la 5 y la 9: los mismos ejes que los planes, «Otros
    servicios» y los pasos del cierre, que van debajo. */
-@media (min-width: 1024px) {
-  .svc-head {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--gutter);
-  }
-
-  .svc-head__intro {
-    grid-column: 1 / span 7;
-  }
-
-  .svc-head__lead {
-    grid-column: 8 / span 5;
-  }
-
-  .svc-row {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--gutter);
-  }
-
-  .svc-row__label {
-    grid-column: 1 / span 4;
-    position: sticky;
-    top: var(--sticky-top);
-  }
-
-  .svc-row__body {
-    grid-column: 5 / -1;
-  }
-
-  .svc-list,
-  .svc-faq__list {
-    column-gap: var(--gutter);
-  }
-
-  .plans {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .plans[data-count="2"] {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  /* La nota de los planes, sobre la tercera tarjeta (columna 9). */
-  .svc-plans__head {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--gutter);
-  }
-
-  .svc-plans__head > h2 {
-    grid-column: 1 / span 8;
-  }
-
-  .svc-plans__note {
-    grid-column: 9 / -1;
-  }
-}
 
 /* Estudio ----------------------------------------------------------------- */
 
-.estudio__grid {
-  display: flex;
-  flex-direction: column;
-  gap: var(--block-y);
-}
-
-.estudio__prose {
-  max-width: var(--measure);
-}
-
 /* Escritorio: la entradilla a la izquierda y el resto del texto a la
    derecha, más abajo. */
-@media (min-width: 1024px) {
-  .estudio__grid {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--gutter);
-    row-gap: 0;
-  }
-
-  .estudio__lead {
-    grid-column: 1 / span 6;
-  }
-
-  .estudio__prose {
-    grid-column: 8 / span 5;
-    padding-top: var(--block-y);
-  }
-}
-
-/* En qué creemos: manifiesto. Una raíz de luz baja por la sección (en móvil
-   por la izquierda, en escritorio por el centro) con un nodo por creencia;
-   en escritorio cada creencia alterna de lado, ilustración frente a texto. */
-.manifesto {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: var(--section-y);
-  --root-x: 3px;
-}
-
-.manifesto::before {
-  content: "";
-  position: absolute;
-  inset-block: 0;
-  left: var(--root-x);
-  width: 1px;
-  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--lavender) 45%, transparent) 12%, color-mix(in srgb, var(--violet) 55%, transparent) 88%, transparent);
-  box-shadow: 0 0 10px color-mix(in srgb, var(--violet) 40%, transparent);
-}
-
-.belief {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--s-6);
-  padding-inline-start: var(--s-7);
-}
-
-/* Nodo de la raíz, a la altura del centro de la ilustración. */
-.belief::before {
-  content: "";
-  position: absolute;
-  left: calc(var(--root-x) - 3px);
-  top: var(--node-y, 50%);
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background-color: var(--orchid);
-  box-shadow:
-    0 0 0 4px color-mix(in srgb, var(--orchid) 18%, transparent),
-    0 0 16px 2px color-mix(in srgb, var(--orchid) 60%, transparent);
-}
-
-/* La ilustración, en el panel negro de una tarjeta de marca (el marco de
-   color, como un bisel). */
-.belief__stage {
-  padding: var(--s-4);
-}
-
-.belief__panel {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: var(--s-8) var(--s-5);
-}
-
-.belief__copy {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-3);
-  max-width: 46ch;
-}
-
-.belief__index {
-  color: var(--orchid);
-}
-
-@media (max-width: 1023px) {
-  .belief {
-    --node-y: 25%;
-  }
-}
-
-@media (min-width: 1024px) {
-  .manifesto {
-    --root-x: 50%;
-  }
-
-  .belief {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: calc(var(--s-10) * 1.5);
-    align-items: center;
-    padding-inline-start: 0;
-  }
-
-  /* Creencias pares: el texto a la izquierda, la ilustración a la derecha. */
-  .belief:nth-child(even) .belief__stage {
-    order: 2;
-  }
-
-  .belief:nth-child(even) .belief__copy {
-    justify-self: end;
-    text-align: right;
-    align-items: flex-end;
-  }
-}
-
-/* Dibujos de las creencias (BeliefArt.tsx): trazos de Trace a tamaño xl. */
-.belief-art {
-  width: min(100%, 260px);
-}
 
 /* Contacto ---------------------------------------------------------------- */
 
@@ -4413,34 +3174,13 @@ a.aurora-card {
     grid-row: 3;
     margin-top: var(--block-y);
   }
-
-  .contact-grid > .contact-frame {
-    grid-column: 8 / span 5;
-    grid-row: 2 / span 2;
-  }
-}
-
-/* El formulario, en el panel negro de una tarjeta de marca. */
-.contact-frame {
-  padding: var(--s-3);
 }
 
 .contact-form {
   display: flex;
   flex-direction: column;
-  gap: var(--s-6);
-  padding: var(--s-6) var(--s-5);
 }
 
-@media (min-width: 768px) {
-  .contact-frame {
-    padding: var(--s-4);
-  }
-
-  .contact-form {
-    padding: var(--s-8) var(--s-7);
-  }
-}
 
 .contact-form__field {
   display: flex;
@@ -4450,10 +3190,7 @@ a.aurora-card {
 
 .contact-form__field label,
 .contact-form__consent legend {
-  font-family: var(--font-mono);
   font-size: var(--t-label);
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
   color: var(--on-surface-mid);
 }
 

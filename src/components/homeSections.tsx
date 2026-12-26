@@ -1,56 +1,40 @@
 "use client";
 
-// Secciones de la portada (estudio, método, casos y servicios). Van aparte
+// Secciones de la portada (estudio, casos y método; el día va en day/). Van aparte
 // de sections.tsx para que el resto de páginas no las descarguen.
 
 import { useEffect, useRef } from "react";
 import { Link, useI18n } from "@/lib/i18n";
 import { gsap, prefersReducedMotion, registerGsap } from "@/lib/motion";
-import { slugToProduct, type ServiceSlug } from "@/lib/pricing";
 import { useReveal } from "@/lib/reveal";
-import { PILLAR_GLYPHS } from "./glyphs";
-import { ArrowRight, Check } from "./icons";
+import { ArrowRight } from "./icons";
 import { ApproachRail } from "./ApproachRail";
 import { MethodRoot } from "./MethodRoot";
 import { Rootlets } from "./Rootlets";
-import { ServiceGlyph } from "./ServiceTrace";
-import { Trace } from "./Trace";
 import { WordReveal } from "./WordReveal";
-import { StartingPrice, eyebrow } from "./sections";
 
-
-export function StudioStatement({ n }: { n?: number }) {
+/** Home: quiénes somos. Los tres compromisos son una lista, no un catálogo. */
+export function StudioStatement() {
   const { t } = useI18n();
   const body = useReveal({ selector: "[data-r]", y: 24, stagger: 0.12 });
-  const pillars = useReveal<HTMLUListElement>({ selector: ".pillar", y: 24, stagger: 0.1 });
   return (
     <section className="section section-lg band-indigo studio" id="estudio" aria-labelledby="studio-title">
-      <div className="container studio__inner">
-        <p className="t-label eyebrow studio__eyebrow">{eyebrow(t.studioHome.eyebrow, n)}</p>
-        <WordReveal as="h2" id="studio-title" className="t-display studio__title" text={t.studioHome.title} accent={1} />
+      <div className="container studio__inner" ref={body}>
+        <WordReveal as="h2" id="studio-title" className="t-hero studio__title" text={t.studioHome.title} />
         {/* La entradilla presenta los pilares; para quién trabajamos ya lo
             dice el hero y lo amplía /estudio. */}
-        <div className="studio__body" ref={body}>
-          <p className="t-lead" data-r>
-            {t.studioHome.lead}
-          </p>
-          <p data-r>
-            <Link href="/estudio" className="btn-ghost">
-              {t.studioHome.link}
-              <ArrowRight />
-            </Link>
-          </p>
+        <div className="studio__body" data-r>
+          <p className="t-lead">{t.studioHome.lead}</p>
+          <Link href="/estudio" className="btn-ghost">
+            {t.studioHome.link}
+            <ArrowRight />
+          </Link>
         </div>
-        <ul className="pillars" ref={pillars}>
+        <ul className="pillars">
           {t.studioHome.pillars.map((p, i) => (
-            <li className={`pillar aurora-card${i % 2 ? " aurora-card--soft" : ""}`} key={i}>
-              <h3 className="t-card pillar__title">{p.title}</h3>
-              <p className="t-small pillar__body">{p.body}</p>
-              {PILLAR_GLYPHS[i] ? (
-                <div className="pillar__stage aurora-panel">
-                  <Trace drawing={PILLAR_GLYPHS[i]} size="xl" />
-                </div>
-              ) : null}
+            <li className="pillar" key={i} data-r>
+              <h3 className="t-title">{p.title}</h3>
+              <p className="t-body muted">{p.body}</p>
             </li>
           ))}
         </ul>
@@ -66,7 +50,7 @@ export function StudioStatement({ n }: { n?: number }) {
  * etiqueta «Pendiente»): no se inventan clientes ni resultados. La portada
  * no muestra la sección hasta que haya al menos un caso real (app/page.tsx).
  */
-export function Cases({ n }: { n?: number }) {
+export function Cases() {
   const { t } = useI18n();
   const c = t.cases;
   const list = useReveal<HTMLUListElement>({ selector: ".case", y: 24, stagger: 0.1 });
@@ -75,7 +59,7 @@ export function Cases({ n }: { n?: number }) {
     <section className="section cases" id="casos" aria-labelledby="cases-title">
       <div className="container">
         <header className="section-head">
-          <p className="t-label dim eyebrow">{eyebrow(c.eyebrow, n)}</p>
+          <p className="t-label dim eyebrow">{c.eyebrow}</p>
           <WordReveal as="h2" id="cases-title" className="t-display" text={c.title} />
           <p className="t-lead muted">{c.lead}</p>
         </header>
@@ -117,76 +101,13 @@ export function Cases({ n }: { n?: number }) {
   );
 }
 
-/** Home: los cuatro servicios, cada uno con su página. */
-export function Services({ n }: { n?: number }) {
-  const { t } = useI18n();
-  const list = useReveal<HTMLUListElement>({ selector: ".service", y: 32, stagger: 0.1 });
-  return (
-    <section className="section services" id="servicios" aria-labelledby="services-title">
-      <div className="container">
-        {/* Cabecera con el enlace al catálogo a la derecha: antes iba al pie,
-            solo en mucho espacio, y parecía una sección vacía. */}
-        <div className="services__head">
-          <header className="section-head">
-            <p className="t-label dim eyebrow">{eyebrow(t.services.eyebrow, n)}</p>
-            <WordReveal as="h2" id="services-title" className="t-display" text={t.services.title} />
-          </header>
-          <Link href="/servicios" className="btn-ghost services__all">
-            {t.services.all}
-            <ArrowRight />
-          </Link>
-        </div>
-        <ul className="services__list" ref={list}>
-          {t.servicePages.index.cards.map((card, i) => {
-            const slug = card.slug as ServiceSlug;
-            const includes = t.servicePages[slugToProduct[slug]].includes.slice(0, 3);
-            return (
-              <li className="service" key={slug}>
-                {/* Misma tarjeta que los pilares de «Estudio»: texto arriba,
-                    el dibujo del servicio en el panel negro y, debajo, qué
-                    incluye y el precio. En rejilla de 2×2, la intensidad del
-                    marco alterna en damero. */}
-                <Link href={`/servicios/${slug}`} className={`service__inner aurora-card${i === 1 || i === 2 ? " aurora-card--soft" : ""}`} data-spot>
-                  <div className="service__head">
-                    <span className="t-index service__index">{String(i + 1).padStart(2, "0")}</span>
-                    <h3 className="t-card service__title">{card.title}</h3>
-                  </div>
-                  <p className="t-small service__lead">{card.body}</p>
-                  <div className="service__wire aurora-panel" data-service={slug}>
-                    <ServiceGlyph slug={slug} size="xl" className="service__glyph" />
-                  </div>
-                  <ul className="t-small service__includes">
-                    {includes.map((item, j) => (
-                      <li key={j}>
-                        <Check />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="service__meta">
-                    <StartingPrice slug={slug} className="t-small" />
-                    <span className="link-cta">
-                      {card.cta}
-                      <ArrowRight />
-                    </span>
-                  </p>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
 /**
  * El método. Con movimiento, la sección se fija y las cuatro fases pasan en
  * horizontal sobre un eje que se dibuja con el scroll (ApproachRail: en la
  * portada, una sola vez). Con movimiento reducido o sin JavaScript se ve la
  * línea de siempre: vertical en móvil, horizontal en escritorio, sin fijar.
  */
-export function Approach({ n }: { n?: number }) {
+export function Approach() {
   const { t } = useI18n();
   const ctas: Record<string, string> = Object.fromEntries(t.servicePages.index.cards.map((card) => [card.slug, card.cta]));
   const section = useRef<HTMLElement>(null);
@@ -277,10 +198,10 @@ export function Approach({ n }: { n?: number }) {
 
   return (
     <section ref={section} className="section band-violet approach" id="metodo" aria-labelledby="approach-title">
-      <ApproachRail section={section} eyebrow={eyebrow(t.approach.eyebrow, n)} />
+      <ApproachRail section={section} eyebrow={t.approach.eyebrow} />
       <div className="container approach__static" ref={ref}>
         <header className="section-head">
-          <p className="t-label dim eyebrow">{eyebrow(t.approach.eyebrow, n)}</p>
+          <p className="t-label dim eyebrow">{t.approach.eyebrow}</p>
           <WordReveal as="h2" id="approach-title" className="t-display" text={t.approach.title} />
         </header>
         <MethodRoot variant="static" />
