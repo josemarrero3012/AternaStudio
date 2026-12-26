@@ -131,6 +131,7 @@ uniform float uAspect;
 uniform float uTime;
 uniform float uPan;
 uniform float uSize;
+uniform float uQuality;
 uniform vec4 uTree; // x (0 a 1), base (alturas), alto (alturas), cuánto se ve
 uniform vec3 uLow;
 uniform vec3 uOrb;
@@ -195,6 +196,9 @@ void main() {
   alpha *= smoothstep(uEdge.x, uEdge.x + uEdge.z, fromTop) * smoothstep(uEdge.y, uEdge.y - uEdge.w, fromTop);
   gl_Position = vec4(p.x / (uAspect * 0.5), p.y * 2.0 - 1.0, 0.0, 1.0);
   gl_PointSize = clamp(size, 1.0, 40.0);
+  // Un punto no baja de un píxel: con menos definición ocuparía más y el árbol se quemaría.
+  float covered = min(size, 1.0) / min(size / uQuality, 1.0);
+  alpha *= covered * covered;
   vColor = color;
   vAlpha = alpha;
 }
@@ -226,7 +230,7 @@ export type SkyState = {
   edge: [number, number, number, number];
 };
 
-const UNIFORMS = ["uAspect", "uPx", "uTime", "uPan", "uTop", "uMid", "uLow", "uOrb", "uOrbAt", "uGlow", "uNight", "uEdge", "uKind", "uSize", "uTree", "uStars"] as const;
+const UNIFORMS = ["uAspect", "uPx", "uTime", "uPan", "uTop", "uMid", "uLow", "uOrb", "uOrbAt", "uGlow", "uNight", "uEdge", "uKind", "uSize", "uQuality", "uTree", "uStars"] as const;
 type Uniforms = Partial<Record<(typeof UNIFORMS)[number], WebGLUniformLocation | null>>;
 type Cloud = { kind: number; count: number; position: WebGLBuffer; rand: WebGLBuffer };
 
@@ -305,10 +309,13 @@ export class SkyRenderer {
     this.clouds = this.data.map((d) => ({ kind: d.kind, count: d.rand.length / 4, position: this.buffer(d.position), rand: this.buffer(d.rand) }));
   }
 
+  /** 1 o menos: Sky la baja si el equipo no llega a pintar con soltura. */
+  quality = 1;
+
   /** El fondo no tiene detalle fino: con 1,5 píxeles por punto basta. */
   resize() {
     const { canvas } = this;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5) * this.quality;
     const w = Math.round(canvas.clientWidth * dpr);
     const h = Math.round(canvas.clientHeight * dpr);
     if (!w || !h) return false;
@@ -379,6 +386,7 @@ export class SkyRenderer {
       gl.vertexAttribPointer(aRand, 4, gl.FLOAT, false, 0, 0);
       gl.uniform1f(this.ptU.uKind!, c.kind);
       gl.uniform1f(this.ptU.uSize!, 2.4 * dpr);
+      gl.uniform1f(this.ptU.uQuality!, this.quality);
       gl.drawArrays(gl.POINTS, 0, c.count);
     }
     gl.disableVertexAttribArray(aPos);

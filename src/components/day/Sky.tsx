@@ -8,7 +8,6 @@
 // WebGL queda el degradado de la hoja de estilos (.sky).
 
 import { useEffect, useRef } from "react";
-import { damp } from "@/lib/journey/motion";
 import { prefersReducedMotion } from "@/lib/motion";
 import type { SkyState } from "@/lib/sky/renderer";
 
@@ -16,6 +15,9 @@ import type { SkyState } from "@/lib/sky/renderer";
 type Tree = { x: number; base: number; height: number; clear?: number };
 
 const NO_TREE: SkyState["tree"] = [0, 0, 1, 0];
+/** Milisegundos por fotograma a partir de los que se baja la definición, y hasta dónde. */
+const SLOW = 30;
+const QUALITIES = [1, 0.75, 0.55];
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
 type Props = {
@@ -81,14 +83,15 @@ export function Sky({ tree = { x: 0.23, base: 0.075, height: 0.46 }, hour = 7, s
     };
 
     const draw = (now: number) => {
-      const dt = Math.min(64, Math.max(0, now - last));
+      const dt = Math.max(0, now - last);
       last = now;
-      clock += dt / 1000;
+      clock += Math.min(64, dt) / 1000;
       const scroll = window.scrollY;
       const target = hourAt(scroll + vh * 0.5);
       const before = shown;
-      shown = Number.isNaN(shown) || reduced ? target : shown + (target - shown) * damp(0.12, dt);
-      if (Math.abs(target - shown) < 0.002) shown = target;
+      shown = Number.isNaN(shown) || reduced ? target : shown + (target - shown) * (1 - Math.pow(0.88, dt / 16.67));
+      // Un minuto de diferencia ya no se ve en la luz, pero sí en el reloj.
+      if (Math.abs(target - shown) < 0.017) shown = target;
       if (shown !== before) options.current.onHour?.(shown);
       if (!renderer) return;
       const { tree: t, sun: x, fade: f } = options.current;
@@ -106,8 +109,22 @@ export function Sky({ tree = { x: 0.23, base: 0.075, height: 0.46 }, hour = 7, s
       });
     };
 
+    // Si durante medio segundo largo los fotogramas llegan tarde, menos píxeles.
+    let pace = 16;
+    let frames = 0;
+    const watch = (dt: number) => {
+      pace += (Math.min(dt, 200) - pace) * 0.08;
+      if (++frames < 40 || pace < SLOW || !renderer) return;
+      frames = 0;
+      const next = QUALITIES[QUALITIES.indexOf(renderer.quality) + 1];
+      if (!next) return;
+      renderer.quality = next;
+      renderer.resize();
+    };
+
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop);
+      watch(now - last);
       draw(now);
     };
     const once = () => {
@@ -118,6 +135,7 @@ export function Sky({ tree = { x: 0.23, base: 0.075, height: 0.46 }, hour = 7, s
       cancelAnimationFrame(raf);
       if (!visible || document.hidden || disposed) return;
       last = performance.now();
+      frames = 0;
       raf = requestAnimationFrame(reduced ? draw : loop);
     };
 

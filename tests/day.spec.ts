@@ -5,7 +5,11 @@ import { expect, test, type Page } from "@playwright/test";
 
 /** React ya en marcha: antes, lo escrito se perdería al arrancar. */
 const ready = (page: Page) => expect(page.locator("html")).toHaveAttribute("data-intro", "on");
-const pick = (page: Page, name: string) => page.locator(".choice__option", { hasText: name }).first().locator("input").check();
+const pick = async (page: Page, name: string) => {
+  const option = page.locator(".choice__option", { hasText: name }).first().locator("input");
+  await option.click();
+  await expect(option).toBeChecked();
+};
 
 test("el nombre escrito sale en las cuatro escenas y sigue en las fichas", async ({ page }) => {
   await page.goto("/");
